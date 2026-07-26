@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "euroclonality-ngs"
+version = "0.1.0"
+description = "Clinical report generation for EuroClonality-style NGS clonality panel exports."
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.2",
+  "openpyxl>=3.1",
+  "PyYAML>=6.0",
+  "Jinja2>=3.1",
+  "plotly>=5.22",
+]
+
+[project.scripts]
+euroclonality-report = "euroclonality_ngs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+euroclonality_ngs = ["templates/*.j2"]

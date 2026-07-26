@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tru_Q3 EuroClonality-NDC report</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #5d6973;
+      --line: #d7dee4;
+      --soft: #f5f7f8;
+      --accent: #0f766e;
+      --warn: #a16207;
+    }
+    body { color: var(--ink); font-family: Arial, Helvetica, sans-serif; margin: 0; line-height: 1.42; }
+    main { max-width: 1180px; margin: 0 auto; padding: 30px; }
+    header { border-bottom: 3px solid var(--accent); margin-bottom: 22px; padding-bottom: 14px; }
+    h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: 0; }
+    h2 { font-size: 19px; margin: 28px 0 10px; }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .field { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+    .label { color: var(--muted); display: block; font-size: 12px; text-transform: uppercase; }
+    .value { font-size: 16px; font-weight: 700; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 7px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .note { color: var(--warn); font-weight: 700; }
+    .empty { color: var(--muted); font-style: italic; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; margin-top: 32px; padding-top: 14px; }
+    @media print {
+      main { max-width: none; padding: 18mm; }
+      .js-plotly-plot { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>EuroClonality-NDC integrated NGS panel</h1>
+    <div>EuroClonality-NDC</div>
+  </header>
+
+  <section class="grid">
+    <div class="field"><span class="label">Sample</span><span class="value">Tru_Q3</span></div>
+    <div class="field"><span class="label">Input reads</span><span class="value">7,104,041</span></div>
+    <div class="field"><span class="label">Mapped</span><span class="value">98.7%</span></div>
+    <div class="field"><span class="label">On/near target</span><span class="value">79.4%</span></div>
+    <div class="field"><span class="label">Usable rearrangement fragments</span><span class="value">38.0</span></div>
+  </section>
+
+  <section>
+    <h2>Evidence Snapshot</h2>
+    <div class="grid">
+      <div class="field"><span class="label">Rearrangements</span><span class="value">1 meet fragment threshold</span></div>
+      <div class="field"><span class="label">Structural variants</span><span class="value">0 meet fragment threshold</span></div>
+      <div class="field"><span class="label">Sequence variants</span><span class="value">95 curated/review variants</span></div>
+    </div>
+    <p class="empty">This report summarizes evidence in the EuroClonality-NDC output. It does not assign clonal, malignant, or diagnostic status unless that wording is present in validated source data or local sign-out text.</p>
+  </section>
+
+  <section>
+    <h2>IG/TR Rearrangements</h2>
+    <div style="height:684px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.6.0.min.js" integrity="sha256-QaOVwtVY0T02VaHrr6pnoHLCwayMJp4O5n4YyaE3rJk=" crossorigin="anonymous"></script>                <div id="6d4bf26b-7efb-4d14-ac0e-cf38a4b59f87" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("6d4bf26b-7efb-4d14-ac0e-cf38a4b59f87")) {                    Plotly.newPlot(                        "6d4bf26b-7efb-4d14-ac0e-cf38a4b59f87",                        [{"customdata":[[65.5172,65.5172,"meets fragment threshold; junction contains X","VLTGDTVIGXXXXGEAGGQRLCYWYFDLW"],[6.8966,6.8966,"below fragment review threshold","CAGAAVKGSQVETRHKPLCXXXX*SHMNKTQITTSRHEKFS"],[6.8966,6.8966,"below fragment review threshold","CAGXXXXSHAQNADHHFQA*EVL"],[100.0,100.0,"below fragment review threshold","XXXXVFFFFVWWVFFF"],[50.0,50.0,"below fragment review threshold","CVFSXXXXKGQYCLVCCQL*PAFC#F"],[50.0,50.0,"below fragment review threshold","XXXXLRVYF"],[16.6667,16.6667,"below fragment review threshold","XXXXCCDSCWAPGMPDVQL#SARQCCS"],[16.6667,16.6667,"below fragment review threshold","CGTETXXXXG*CMIKENTVGISFDSTH"],[16.6667,16.6667,"below fragment review threshold","LGTXXXXFSGTYFCCT"],[16.6667,16.6667,"below fragment review threshold","XXXXPIM#YQKVCD"],[3.4483,3.4483,"below fragment review threshold","XXXXXCRSPLPGMRSS"],[3.4483,3.4483,"below fragment review threshold","XXXXXTSRDLQLCT##FDVS"],[3.4483,3.4483,"below fragment review threshold","CAGDAVKGSQVEPXXXX*RPSLTRTKCRSPLPGMRSS"],[3.4483,3.4483,"below fragment review threshold","CARDTXXXXLIFDVC"],[3.4483,3.4483,"below fragment review threshold","XXXXTLSMRAGMGW"],[3.4483,3.4483,"below fragment review threshold","XXXXNHVP"]],"hovertemplate":"functional_status=unknown\u003cbr\u003eSupporting fragments=%{x}\u003cbr\u003eRearrangement=%{y}\u003cbr\u003e% or ratio=%{customdata[0]}\u003cbr\u003eof genes=%{customdata[1]}\u003cbr\u003eevidence_note=%{customdata[2]}\u003cbr\u003ejunction=%{customdata[3]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"unknown","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"unknown","orientation":"h","showlegend":true,"textposition":"auto","x":{"dtype":"i1","bdata":"EwICAQEBAQEBAQEBAQEBAQ=="},"xaxis":"x","y":["IGH IGHD7-27 - IGHJ2","IGH IGHV2-70 - IGHJ6","IGH IGHV3-9 - IGHJ6","IGL IGLV3-16 - IGLJ5","TRB TRBV11-2 - TRBJ1-5","TRB TRBV18 - TRBJ1-5","TRA TRAV12-3 - TRAJ22","TRA TRAV30 - TRAJ2","TRA TRAV30 - TRAJ40","TRA TRAV41 - TRAJ13","IGH IGHV3-30=IGHV3-74 - IGHJ6","IGH IGHV3-7 - IGHJ3","IGH IGHV3-9=IGHV3-43 - IGHJ6","IGH IGHV4-4=IGHV4-39 - IGHJ3","IGH IGHV4-61 - IGHJ1","IGH IGHV6-1 - IGHJ1"],"yaxis":"y","type":"bar"},{"customdata":[[16.6667,16.6667,"below fragment review threshold","X"]],"hovertemplate":"functional_status=\u003cbr\u003eSupporting fragments=%{x}\u003cbr\u003eRearrangement=%{y}\u003cbr\u003e% or ratio=%{customdata[0]}\u003cbr\u003eof genes=%{customdata[1]}\u003cbr\u003eevidence_note=%{customdata[2]}\u003cbr\u003ejunction=%{customdata[3]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#EF553B","pattern":{"shape":""}},"name":"","orientation":"h","showlegend":false,"textposition":"auto","x":{"dtype":"i1","bdata":"AQ=="},"xaxis":"x","y":["TRA TRAV30 - TRAJ20"],"yaxis":"y","type":"bar"},{"customdata":[[16.6667,16.6667,"below fragment review threshold","CAAG"]],"hovertemplate":"functional_status=productive\u003cbr\u003eSupporting fragments=%{x}\u003cbr\u003eRearrangement=%{y}\u003cbr\u003e% or ratio=%{customdata[0]}\u003cbr\u003eof genes=%{customdata[1]}\u003cbr\u003eevidence_note=%{customdata[2]}\u003cbr\u003ejunction=%{customdata[3]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"productive","marker":{"color":"#00cc96","pattern":{"shape":""}},"name":"productive","orientation":"h","showlegend":true,"textposition":"auto","x":{"dtype":"i1","bdata":"AQ=="},"xaxis":"x","y":["TRA TRAV8-3 - TRAJ20"],"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Supporting fragments"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Rearrangement"},"categoryorder":"total ascending"},"legend":{"title":{"text":"functional_status"},"tracegroupgap":0},"title":{"text":"Top IG\u002fTR rearrangements by supporting fragments"},"barmode":"relative","height":684},                        {"responsive": true}                    )                };            </script>        </div>
+    <table>
+      <thead><tr><th>Evidence note</th><th>Locus</th><th>Class</th><th>Genes</th><th>Fragments</th><th>Ratio</th><th>Of genes</th><th>Function</th><th>Junction</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="note">meets fragment threshold; junction contains X</td>
+          <td>IGH</td>
+          <td>DJ:Dh-Jh</td>
+          <td>IGHD7-27 / IGHJ2</td>
+          <td>19 / 29</td>
+          <td>65.5%</td>
+          <td>65.5%</td>
+          <td>unknown</td>
+          <td>VLTGDTVIGXXXXGEAGGQRLCYWYFDLW</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>IGH</td>
+          <td>VJ:Vh-(Dh)-Jh</td>
+          <td>IGHV2-70 / IGHJ6</td>
+          <td>2 / 29</td>
+          <td>6.9%</td>
+          <td>6.9%</td>
+          <td>unknown</td>
+          <td>CAGAAVKGSQVETRHKPLCXXXX*SHMNKTQITTSRHEKFS</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>IGH</td>
+          <td>VJ:Vh-(Dh)-Jh</td>
+          <td>IGHV3-9 / IGHJ6</td>
+          <td>2 / 29</td>
+          <td>6.9%</td>
+          <td>6.9%</td>
+          <td>unknown</td>
+          <td>CAGXXXXSHAQNADHHFQA*EVL</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>IGL</td>
+          <td>VJ:Vl-Jl</td>
+          <td>IGLV3-16 / IGLJ5</td>
+          <td>1 / 1</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+          <td>unknown</td>
+          <td>XXXXVFFFFVWWVFFF</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>TRB</td>
+          <td>VJ:Vb-(Db)-Jb</td>
+          <td>TRBV11-2 / TRBJ1-5</td>
+          <td>1 / 2</td>
+          <td>50.0%</td>
+          <td>50.0%</td>
+          <td>unknown</td>
+          <td>CVFSXXXXKGQYCLVCCQL*PAFC#F</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>TRB</td>
+          <td>VJ:Vb-(Db)-Jb</td>
+          <td>TRBV18 / TRBJ1-5</td>
+          <td>1 / 2</td>
+          <td>50.0%</td>
+          <td>50.0%</td>
+          <td>unknown</td>
+          <td>XXXXLRVYF</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>TRA</td>
+          <td>VJ:Va-Ja</td>
+          <td>TRAV12-3 / TRAJ22</td>
+          <td>1 / 6</td>
+          <td>16.7%</td>
+          <td>16.7%</td>
+          <td>unknown</td>
+          <td>XXXXCCDSCWAPGMPDVQL#SARQCCS</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>TRA</td>
+          <td>VJ:Va-Ja</td>
+          <td>TRAV30 / TRAJ2</td>
+          <td>1 / 6</td>
+          <td>16.7%</td>
+          <td>16.7%</td>
+          <td>unknown</td>
+          <td>CGTETXXXXG*CMIKENTVGISFDSTH</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>TRA</td>
+          <td>VJ:Va-Ja</td>
+          <td>TRAV30 / TRAJ20</td>
+          <td>1 / 6</td>
+          <td>16.7%</td>
+          <td>16.7%</td>
+          <td></td>
+          <td>X</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>TRA</td>
+          <td>VJ:Va-Ja</td>
+          <td>TRAV30 / TRAJ40</td>
+          <td>1 / 6</td>
+          <td>16.7%</td>
+          <td>16.7%</td>
+          <td>unknown</td>
+          <td>LGTXXXXFSGTYFCCT</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>TRA</td>
+          <td>VJ:Va-Ja</td>
+          <td>TRAV41 / TRAJ13</td>
+          <td>1 / 6</td>
+          <td>16.7%</td>
+          <td>16.7%</td>
+          <td>unknown</td>
+          <td>XXXXPIM#YQKVCD</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below fragment review threshold</td>
+          <td>TRA</td>
+          <td>VJ:Va-Ja</td>
+          <td>TRAV8-3 / TRAJ20</td>
+          <td>1 / 6</td>
+          <td>16.7%</td>
+          <td>16.7%</td>
+          <td>productive</td>
+          <td>CAAG</td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Structural Variants</h2>
+    
+    <table>
+      <thead><tr><th>Evidence note</th><th>Event</th><th>Genes</th><th>Fragments</th><th>Ratio</th><th>Breakpoint</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(6;10)</td>
+          <td>DUSP22 / downstream of IGKV:::IGKV1OR10-1</td>
+          <td>5 / 5</td>
+          <td>100.0%</td>
+          <td>6:296,230 / 10:42,217,474</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(18;22)</td>
+          <td>BCL2 / EP300</td>
+          <td>4 / 4</td>
+          <td>100.0%</td>
+          <td>18:63,063,681 / 22:41,170,418</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(14;20)</td>
+          <td>IGHV / upstream of PMEPA1</td>
+          <td>4 / 4</td>
+          <td>100.0%</td>
+          <td>14:106,606,092 / 20:57,640,445</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(1;19)</td>
+          <td>MCL1 / JAK3</td>
+          <td>4 / 4</td>
+          <td>100.0%</td>
+          <td>1:150,594,378 / 19:17,837,251</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(8;20)</td>
+          <td>MYC / RNF114</td>
+          <td>4 / 4</td>
+          <td>100.0%</td>
+          <td>8:127,735,991 / 20:49,947,242</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(3;14)</td>
+          <td>CPN2 / IGHD</td>
+          <td>3 / 3</td>
+          <td>100.0%</td>
+          <td>3:194,351,398 / 14:105,886,195</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(14;X)</td>
+          <td>IGHswc / DMD</td>
+          <td>3 / 3</td>
+          <td>100.0%</td>
+          <td>14:105,650,909 / X:31,464,593</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(2;8)</td>
+          <td>IGKV / TRAP:::TRAPPC9</td>
+          <td>3 / 3</td>
+          <td>100.0%</td>
+          <td>2:88,978,381 / 8:139,905,547</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(9;13)</td>
+          <td>PDCD1LG2 / CAB39L</td>
+          <td>3 / 3</td>
+          <td>100.0%</td>
+          <td>9:5,516,642 / 13:49,324,193</td>
+        </tr>
+      
+        <tr>
+          <td class="note">below structural-variant review threshold</td>
+          <td>t(1;14)</td>
+          <td>upstream of CDK4P1 / IGHswc</td>
+          <td>3 / 3</td>
+          <td>100.0%</td>
+          <td>1:105,092,042 / 14:105,650,165</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section>
+    <h2>Sequence Variants</h2>
+    <div style="height:760px; width:100%;">                            <div id="a2dd8252-0161-473a-9ce8-cd6be5ba1a49" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("a2dd8252-0161-473a-9ce8-cd6be5ba1a49")) {                    Plotly.newPlot(                        "a2dd8252-0161-473a-9ce8-cd6be5ba1a49",                        [{"customdata":[["MODERATE","benign&pathogenic&drug_response","missense_variant",509]],"hovertemplate":"evidence_note=complete-list variant; usually not primary\u003cbr\u003eVariant allele frequency (%)=%{x}\u003cbr\u003eVariant=%{y}\u003cbr\u003enumerator=%{marker.size}\u003cbr\u003eIMPACT=%{customdata[0]}\u003cbr\u003eCLIN_SIG=%{customdata[1]}\u003cbr\u003eConsequence=%{customdata[2]}\u003cbr\u003edenominator=%{customdata[3]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"complete-list variant; usually not primary","marker":{"color":"#636efa","size":{"dtype":"i2","bdata":"5wE="},"sizemode":"area","sizeref":1.2175,"symbol":"circle"},"mode":"markers","name":"complete-list variant; usually not primary","orientation":"h","showlegend":true,"x":{"dtype":"f8","bdata":"pU5AE2HrV0A="},"xaxis":"x","y":["TP53 ENSP00000269305.4:p.Pro72Arg"],"yaxis":"y","type":"scatter"},{"customdata":[["MODERATE","pathogenic&pathogenic\u002flikely_pathogenic&likely_pathogenic","missense_variant",530],["MODERATE","pathogenic&likely_pathogenic","missense_variant",425],["MODERATE","likely_pathogenic&pathogenic","missense_variant",733],["HIGH","pathogenic","stop_gained",382],["MODERATE","not_provided&pathogenic","missense_variant",619],["HIGH","uncertain_significance&pathogenic","frameshift_variant",432],["MODERATE","other&likely_pathogenic&pathogenic&drug_response","missense_variant",709],["MODERATE","uncertain_significance&pathogenic","missense_variant",596],["MODERATE","not_provided&pathogenic","missense_variant",415]],"hovertemplate":"evidence_note=pathogenic\u002flikely pathogenic annotation\u003cbr\u003eVariant allele frequency (%)=%{x}\u003cbr\u003eVariant=%{y}\u003cbr\u003enumerator=%{marker.size}\u003cbr\u003eIMPACT=%{customdata[0]}\u003cbr\u003eCLIN_SIG=%{customdata[1]}\u003cbr\u003eConsequence=%{customdata[2]}\u003cbr\u003edenominator=%{customdata[3]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"pathogenic\u002flikely pathogenic annotation","marker":{"color":"#EF553B","size":{"dtype":"i2","bdata":"pwBkAKUARwBsAB4ALgAeABIA"},"sizemode":"area","sizeref":1.2175,"symbol":"circle"},"mode":"markers","name":"pathogenic\u002flikely pathogenic annotation","orientation":"h","showlegend":true,"x":{"dtype":"f8","bdata":"GJXUCWiCP0CdgCbChoc3QFFrmnecgjZA2V92Tx6WMkDD9Shcj3IxQJ5eKcsQxxtAwcqhRbbzGUAYldQJaCIUQGHD0ytlWRFA"},"xaxis":"x","y":["PIK3CA ENSP00000263967.3:p.His1047Arg","KRAS ENSP00000308495.3:p.Gly13Asp","MAP2K1 ENSP00000302486.5:p.Gln56Pro","KMT2D ENSP00000301067.7:p.Arg4904Ter","MAP2K1 ENSP00000302486.5:p.His119Tyr","ATM ENSP00000501606.1:p.Lys2811SerfsTer46","BRAF ENSP00000419060.2:p.Val600Glu","KRAS ENSP00000308495.3:p.Ala146Thr","KRAS ENSP00000308495.3:p.Gly12Ser"],"yaxis":"y","type":"scatter"},{"customdata":[["MODERATE","not_provided&pathogenic&likely_pathogenic","missense_variant",579],["MODERATE","pathogenic&likely_pathogenic","missense_variant",705],["MODERATE","likely_pathogenic&pathogenic","missense_variant",357],["MODERATE","pathogenic&likely_pathogenic","missense_variant",583]],"hovertemplate":"evidence_note=curated, but below validated VAF threshold\u003cbr\u003eVariant allele frequency (%)=%{x}\u003cbr\u003eVariant=%{y}\u003cbr\u003enumerator=%{marker.size}\u003cbr\u003eIMPACT=%{customdata[0]}\u003cbr\u003eCLIN_SIG=%{customdata[1]}\u003cbr\u003eConsequence=%{customdata[2]}\u003cbr\u003edenominator=%{customdata[3]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"curated, but below validated VAF threshold","marker":{"color":"#00cc96","size":{"dtype":"i1","bdata":"FhkMEw=="},"sizemode":"area","sizeref":1.2175,"symbol":"circle"},"mode":"markers","name":"curated, but below validated VAF threshold","orientation":"h","showlegend":true,"x":{"dtype":"f8","bdata":"veMUHcllDkDKw0KtaV4MQMBbIEHx4wpA30+Nl24SCkA="},"xaxis":"x","y":["IDH1 ENSP00000260985.2:p.Arg132His","BRAF ENSP00000419060.2:p.Val600Met","NRAS ENSP00000358548.4:p.Gln61His","PIK3CA ENSP00000263967.3:p.Glu542Lys"],"yaxis":"y","type":"scatter"},{"customdata":[["HIGH","","frameshift_variant",482],["HIGH","","frameshift_variant",772],["HIGH","","frameshift_variant",798],["HIGH","","frameshift_variant",553],["HIGH","","frameshift_variant",667],["HIGH","","frameshift_variant",525]],"hovertemplate":"evidence_note=curated functional variant above VAF threshold\u003cbr\u003eVariant allele frequency (%)=%{x}\u003cbr\u003eVariant=%{y}\u003cbr\u003enumerator=%{marker.size}\u003cbr\u003eIMPACT=%{customdata[0]}\u003cbr\u003eCLIN_SIG=%{customdata[1]}\u003cbr\u003eConsequence=%{customdata[2]}\u003cbr\u003edenominator=%{customdata[3]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"curated functional variant above VAF threshold","marker":{"color":"#ab63fa","size":{"dtype":"i2","bdata":"2ADGAMwAcwCBAGQA"},"sizemode":"area","sizeref":1.2175,"symbol":"circle"},"mode":"markers","name":"curated functional variant above VAF threshold","orientation":"h","showlegend":true,"x":{"dtype":"f8","bdata":"HOviNhpoRkCEns2qz6U5QOM2GsBbkDlAXW3F\u002frLLNEAs1JrmHVczQCNKe4MvDDNA"},"xaxis":"x","y":["EP300 ENSP00000263253.7:p.Met1470CysfsTer26","CDKN2A ENSP00000462950.1:p.Glu33SerfsTer15","EP300 ENSP00000263253.7:p.Asn1700ThrfsTer9","STAT6 ENSP00000300134.3:p.Gln281ProfsTer92","B2M ENSP00000497910.1:p.Val69TrpfsTer34","FBXW7 ENSP00000281708.3:p.Ser668ValfsTer39"],"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Variant allele frequency (%)"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Variant"}},"legend":{"title":{"text":"evidence_note"},"tracegroupgap":0,"itemsizing":"constant"},"title":{"text":"Curated sequence variants for review"},"height":760},                        {"responsive": true}                    )                };            </script>        </div>
+    
+    <table>
+      <thead><tr><th>Evidence note</th><th>Gene</th><th>Variant</th><th>VAF</th><th>Depth</th><th>Impact</th><th>ClinVar</th><th>Consequence</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="note">complete-list variant; usually not primary</td>
+          <td>TP53</td>
+          <td>ENSP00000269305.4:p.Pro72Arg</td>
+          <td>95.7%</td>
+          <td>487 / 509</td>
+          <td>MODERATE</td>
+          <td>benign&pathogenic&drug_response</td>
+          <td>missense_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">pathogenic/likely pathogenic annotation</td>
+          <td>PIK3CA</td>
+          <td>ENSP00000263967.3:p.His1047Arg</td>
+          <td>31.5%</td>
+          <td>167 / 530</td>
+          <td>MODERATE</td>
+          <td>pathogenic&pathogenic/likely_pathogenic&likely_pathogenic</td>
+          <td>missense_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">pathogenic/likely pathogenic annotation</td>
+          <td>KRAS</td>
+          <td>ENSP00000308495.3:p.Gly13Asp</td>
+          <td>23.5%</td>
+          <td>100 / 425</td>
+          <td>MODERATE</td>
+          <td>pathogenic&likely_pathogenic</td>
+          <td>missense_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">pathogenic/likely pathogenic annotation</td>
+          <td>MAP2K1</td>
+          <td>ENSP00000302486.5:p.Gln56Pro</td>
+          <td>22.5%</td>
+          <td>165 / 733</td>
+          <td>MODERATE</td>
+          <td>likely_pathogenic&pathogenic</td>
+          <td>missense_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">pathogenic/likely pathogenic annotation</td>
+          <td>KMT2D</td>
+          <td>ENSP00000301067.7:p.Arg4904Ter</td>
+          <td>18.6%</td>
+          <td>71 / 382</td>
+          <td>HIGH</td>
+          <td>pathogenic</td>
+          <td>stop_gained</td>
+        </tr>
+      
+        <tr>
+          <td class="note">pathogenic/likely pathogenic annotation</td>
+          <td>MAP2K1</td>
+          <td>ENSP00000302486.5:p.His119Tyr</td>
+          <td>17.4%</td>
+          <td>108 / 619</td>
+          <td>MODERATE</td>
+          <td>not_provided&pathogenic</td>
+          <td>missense_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">pathogenic/likely pathogenic annotation</td>
+          <td>ATM</td>
+          <td>ENSP00000501606.1:p.Lys2811SerfsTer46</td>
+          <td>6.9%</td>
+          <td>30 / 432</td>
+          <td>HIGH</td>
+          <td>uncertain_significance&pathogenic</td>
+          <td>frameshift_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">pathogenic/likely pathogenic annotation</td>
+          <td>BRAF</td>
+          <td>ENSP00000419060.2:p.Val600Glu</td>
+          <td>6.5%</td>
+          <td>46 / 709</td>
+          <td>MODERATE</td>
+          <td>other&likely_pathogenic&pathogenic&drug_response</td>
+          <td>missense_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">pathogenic/likely pathogenic annotation</td>
+          <td>KRAS</td>
+          <td>ENSP00000308495.3:p.Ala146Thr</td>
+          <td>5.0%</td>
+          <td>30 / 596</td>
+          <td>MODERATE</td>
+          <td>uncertain_significance&pathogenic</td>
+          <td>missense_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">pathogenic/likely pathogenic annotation</td>
+          <td>KRAS</td>
+          <td>ENSP00000308495.3:p.Gly12Ser</td>
+          <td>4.3%</td>
+          <td>18 / 415</td>
+          <td>MODERATE</td>
+          <td>not_provided&pathogenic</td>
+          <td>missense_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">curated, but below validated VAF threshold</td>
+          <td>IDH1</td>
+          <td>ENSP00000260985.2:p.Arg132His</td>
+          <td>3.8%</td>
+          <td>22 / 579</td>
+          <td>MODERATE</td>
+          <td>not_provided&pathogenic&likely_pathogenic</td>
+          <td>missense_variant</td>
+        </tr>
+      
+        <tr>
+          <td class="note">curated, but below validated VAF threshold</td>
+          <td>BRAF</td>
+          <td>ENSP00000419060.2:p.Val600Met</td>
+          <td>3.5%</td>
+          <td>25 / 705</td>
+          <td>MODERATE</td>
+          <td>pathogenic&likely_pathogenic</td>
+          <td>missense_variant</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section>
+    <h2>CNV Plots</h2>
+    
+      <p class="empty">No matching CNV PDF plots found next to the gathered file.</p>
+    
+  </section>
+
+  <footer>For clinical review only. BaseSpace/EuroClonality-NDC output must be interpreted with morphology, flow cytometry, clinical context, and local validation.</footer>
+</main>
+</body>
+</html>

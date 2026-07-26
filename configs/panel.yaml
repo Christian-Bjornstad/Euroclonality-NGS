@@ -1,0 +1,69 @@
+report:
+  lab_name: "EuroClonality NGS"
+  assay_name: "Lymphoid clonality NGS panel"
+  disclaimer: "For clinical review only. Interpret with morphology, immunophenotype, and relevant clinical information."
+
+thresholds:
+  minimum_total_reads: 10000
+  dominant_clone_frequency: 0.05
+  report_top_n_clones: 10
+
+columns:
+  patient_id:
+    - patient_id
+    - Patient ID
+    - PatientID
+  sample_id:
+    - sample_id
+    - Sample ID
+    - SampleID
+    - Sample Name
+  run_id:
+    - run_id
+    - Run ID
+    - RunName
+  locus:
+    - locus
+    - Locus
+    - target
+    - Gene
+  v_gene:
+    - v_gene
+    - V gene
+    - VGene
+    - V
+  j_gene:
+    - j_gene
+    - J gene
+    - JGene
+    - J
+  cdr3:
+    - cdr3
+    - CDR3
+    - CDR3 amino acid
+    - CDR3_AA
+  sequence:
+    - sequence
+    - Nucleotide sequence
+    - Sequence
+  reads:
+    - reads
+    - Read count
+    - Reads
+    - count
+  frequency:
+    - frequency
+    - Frequency
+    - Percent
+    - Clone %
+  productive:
+    - productive
+    - Productive
+  interpretation:
+    - interpretation
+    - Interpretation
+    - Call
+  total_reads:
+    - total_reads
+    - Total reads
+    - TotalReads

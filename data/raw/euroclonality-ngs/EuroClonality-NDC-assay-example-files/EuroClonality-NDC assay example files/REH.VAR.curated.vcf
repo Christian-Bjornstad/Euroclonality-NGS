@@ -1,0 +1,272 @@
+##fileformat=VCFv4.3
+##FILTER=<ID=PASS,Description="All filters passed">
+##source=VarDict_v1.8.0
+##INFO=<ID=SAMPLE,Number=1,Type=String,Description="Sample name (with whitespace translated to underscores)">
+##INFO=<ID=TYPE,Number=1,Type=String,Description="Variant Type: SNV Insertion Deletion Complex">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total Depth">
+##INFO=<ID=END,Number=1,Type=Integer,Description="Chr End Position">
+##INFO=<ID=VD,Number=1,Type=Integer,Description="Variant Depth">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Allele Frequency">
+##INFO=<ID=BIAS,Number=1,Type=String,Description="Strand Bias Info">
+##INFO=<ID=REFBIAS,Number=1,Type=String,Description="Reference depth by strand">
+##INFO=<ID=VARBIAS,Number=1,Type=String,Description="Variant depth by strand">
+##INFO=<ID=PMEAN,Number=1,Type=Float,Description="Mean position in reads">
+##INFO=<ID=PSTD,Number=1,Type=Float,Description="Position STD in reads">
+##INFO=<ID=QUAL,Number=1,Type=Float,Description="Mean quality score in reads">
+##INFO=<ID=QSTD,Number=1,Type=Float,Description="Quality score STD in reads">
+##INFO=<ID=SBF,Number=1,Type=Float,Description="Strand Bias Fisher p-value">
+##INFO=<ID=ODDRATIO,Number=1,Type=Float,Description="Strand Bias Odds ratio">
+##INFO=<ID=MQ,Number=1,Type=Float,Description="Mean Mapping Quality">
+##INFO=<ID=SN,Number=1,Type=Float,Description="Signal to noise">
+##INFO=<ID=HIAF,Number=1,Type=Float,Description="Allele frequency using only high quality bases">
+##INFO=<ID=ADJAF,Number=1,Type=Float,Description="Adjusted AF for indels due to local realignment">
+##INFO=<ID=SHIFT3,Number=1,Type=Integer,Description="No. of bases to be shifted to 3 prime for deletions due to alternative alignment">
+##INFO=<ID=MSI,Number=1,Type=Float,Description="MicroSatellite. > 1 indicates MSI">
+##INFO=<ID=MSILEN,Number=1,Type=Float,Description="MicroSatellite unit length in bp">
+##INFO=<ID=NM,Number=1,Type=Float,Description="Mean mismatches in reads">
+##INFO=<ID=LSEQ,Number=1,Type=String,Description="5' flanking seq">
+##INFO=<ID=RSEQ,Number=1,Type=String,Description="3' flanking seq">
+##INFO=<ID=GDAMP,Number=1,Type=Integer,Description="No. of amplicons supporting variant">
+##INFO=<ID=TLAMP,Number=1,Type=Integer,Description="Total of amplicons covering variant">
+##INFO=<ID=NCAMP,Number=1,Type=Integer,Description="No. of amplicons don't work">
+##INFO=<ID=AMPFLAG,Number=1,Type=Integer,Description="Top variant in amplicons don't match">
+##INFO=<ID=HICNT,Number=1,Type=Integer,Description="High quality variant reads">
+##INFO=<ID=HICOV,Number=1,Type=Integer,Description="High quality total reads">
+##INFO=<ID=SPLITREAD,Number=1,Type=Integer,Description="No. of split reads supporting SV">
+##INFO=<ID=SPANPAIR,Number=1,Type=Integer,Description="No. of pairs supporting SV">
+##INFO=<ID=SVTYPE,Number=1,Type=String,Description="SV type: INV DUP DEL INS FUS">
+##INFO=<ID=SVLEN,Number=1,Type=Integer,Description="The length of SV in bp">
+##INFO=<ID=DUPRATE,Number=1,Type=Float,Description="Duplication rate in fraction">
+##FILTER=<ID=q22.5,Description="Mean Base Quality Below 22.5">
+##FILTER=<ID=Q10,Description="Mean Mapping Quality Below 10">
+##FILTER=<ID=p8,Description="Mean Position in Reads Less than 8">
+##FILTER=<ID=SN1.5,Description="Signal to Noise Less than 1.5">
+##FILTER=<ID=Bias,Description="Strand Bias">
+##FILTER=<ID=pSTD,Description="Position in Reads has STD of 0">
+##FILTER=<ID=d3,Description="Total Depth < 3">
+##FILTER=<ID=v2,Description="Var Depth < 2">
+##FILTER=<ID=f0.02,Description="Allele frequency < 0.02">
+##FILTER=<ID=MSI12,Description="Variant in MSI region with 12 non-monomer MSI or 13 monomer MSI">
+##FILTER=<ID=NM5.25,Description="Mean mismatches in reads >= 5.25, thus likely false positive">
+##FILTER=<ID=InGap,Description="The variant is in the deletion gap, thus likely false positive">
+##FILTER=<ID=InIns,Description="The variant is adjacent to an insertion variant">
+##FILTER=<ID=Cluster0bp,Description="Two variants are within 0 bp">
+##FILTER=<ID=LongMSI,Description="The somatic variant is flanked by long A/T (>=14)">
+##FILTER=<ID=AMPBIAS,Description="Indicate the variant has amplicon bias.">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Total Depth">
+##FORMAT=<ID=VD,Number=1,Type=Integer,Description="Variant Depth">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths for the ref and alt alleles in the order listed">
+##FORMAT=<ID=AF,Number=A,Type=Float,Description="Allele Frequency">
+##FORMAT=<ID=RD,Number=2,Type=Integer,Description="Reference forward, reverse reads">
+##FORMAT=<ID=ALD,Number=2,Type=Integer,Description="Variant forward, reverse reads">
+##contig=<ID=1,length=248956422>
+##contig=<ID=10,length=133797422>
+##contig=<ID=11,length=135086622>
+##contig=<ID=12,length=133275309>
+##contig=<ID=13,length=114364328>
+##contig=<ID=14,length=107043718>
+##contig=<ID=15,length=101991189>
+##contig=<ID=16,length=90338345>
+##contig=<ID=17,length=83257441>
+##contig=<ID=18,length=80373285>
+##contig=<ID=19,length=58617616>
+##contig=<ID=2,length=242193529>
+##contig=<ID=20,length=64444167>
+##contig=<ID=21,length=46709983>
+##contig=<ID=22,length=50818468>
+##contig=<ID=3,length=198295559>
+##contig=<ID=4,length=190214555>
+##contig=<ID=5,length=181538259>
+##contig=<ID=6,length=170805979>
+##contig=<ID=7,length=159345973>
+##contig=<ID=8,length=145138636>
+##contig=<ID=9,length=138394717>
+##contig=<ID=MT,length=16569>
+##contig=<ID=X,length=156040895>
+##contig=<ID=Y,length=57227415>
+##contig=<ID=KI270728.1,length=1872759>
+##contig=<ID=KI270727.1,length=448248>
+##contig=<ID=KI270442.1,length=392061>
+##contig=<ID=KI270729.1,length=280839>
+##contig=<ID=GL000225.1,length=211173>
+##contig=<ID=KI270743.1,length=210658>
+##contig=<ID=GL000008.2,length=209709>
+##contig=<ID=GL000009.2,length=201709>
+##contig=<ID=KI270747.1,length=198735>
+##contig=<ID=KI270722.1,length=194050>
+##contig=<ID=GL000194.1,length=191469>
+##contig=<ID=KI270742.1,length=186739>
+##contig=<ID=GL000205.2,length=185591>
+##contig=<ID=GL000195.1,length=182896>
+##contig=<ID=KI270736.1,length=181920>
+##contig=<ID=KI270733.1,length=179772>
+##contig=<ID=GL000224.1,length=179693>
+##contig=<ID=GL000219.1,length=179198>
+##contig=<ID=KI270719.1,length=176845>
+##contig=<ID=GL000216.2,length=176608>
+##contig=<ID=KI270712.1,length=176043>
+##contig=<ID=KI270706.1,length=175055>
+##contig=<ID=KI270725.1,length=172810>
+##contig=<ID=KI270744.1,length=168472>
+##contig=<ID=KI270734.1,length=165050>
+##contig=<ID=GL000213.1,length=164239>
+##contig=<ID=GL000220.1,length=161802>
+##contig=<ID=KI270715.1,length=161471>
+##contig=<ID=GL000218.1,length=161147>
+##contig=<ID=KI270749.1,length=158759>
+##contig=<ID=KI270741.1,length=157432>
+##contig=<ID=GL000221.1,length=155397>
+##contig=<ID=KI270716.1,length=153799>
+##contig=<ID=KI270731.1,length=150754>
+##contig=<ID=KI270751.1,length=150742>
+##contig=<ID=KI270750.1,length=148850>
+##contig=<ID=KI270519.1,length=138126>
+##contig=<ID=GL000214.1,length=137718>
+##contig=<ID=KI270708.1,length=127682>
+##contig=<ID=KI270730.1,length=112551>
+##contig=<ID=KI270438.1,length=112505>
+##contig=<ID=KI270737.1,length=103838>
+##contig=<ID=KI270721.1,length=100316>
+##contig=<ID=KI270738.1,length=99375>
+##contig=<ID=KI270748.1,length=93321>
+##contig=<ID=KI270435.1,length=92983>
+##contig=<ID=GL000208.1,length=92689>
+##contig=<ID=KI270538.1,length=91309>
+##contig=<ID=KI270756.1,length=79590>
+##contig=<ID=KI270739.1,length=73985>
+##contig=<ID=KI270757.1,length=71251>
+##contig=<ID=KI270709.1,length=66860>
+##contig=<ID=KI270746.1,length=66486>
+##contig=<ID=KI270753.1,length=62944>
+##contig=<ID=KI270589.1,length=44474>
+##contig=<ID=KI270726.1,length=43739>
+##contig=<ID=KI270735.1,length=42811>
+##contig=<ID=KI270711.1,length=42210>
+##contig=<ID=KI270745.1,length=41891>
+##contig=<ID=KI270714.1,length=41717>
+##contig=<ID=KI270732.1,length=41543>
+##contig=<ID=KI270713.1,length=40745>
+##contig=<ID=KI270754.1,length=40191>
+##contig=<ID=KI270710.1,length=40176>
+##contig=<ID=KI270717.1,length=40062>
+##contig=<ID=KI270724.1,length=39555>
+##contig=<ID=KI270720.1,length=39050>
+##contig=<ID=KI270723.1,length=38115>
+##contig=<ID=KI270718.1,length=38054>
+##contig=<ID=KI270317.1,length=37690>
+##contig=<ID=KI270740.1,length=37240>
+##contig=<ID=KI270755.1,length=36723>
+##contig=<ID=KI270707.1,length=32032>
+##contig=<ID=KI270579.1,length=31033>
+##contig=<ID=KI270752.1,length=27745>
+##contig=<ID=KI270512.1,length=22689>
+##contig=<ID=KI270322.1,length=21476>
+##contig=<ID=GL000226.1,length=15008>
+##contig=<ID=KI270311.1,length=12399>
+##contig=<ID=KI270366.1,length=8320>
+##contig=<ID=KI270511.1,length=8127>
+##contig=<ID=KI270448.1,length=7992>
+##contig=<ID=KI270521.1,length=7642>
+##contig=<ID=KI270581.1,length=7046>
+##contig=<ID=KI270582.1,length=6504>
+##contig=<ID=KI270515.1,length=6361>
+##contig=<ID=KI270588.1,length=6158>
+##contig=<ID=KI270591.1,length=5796>
+##contig=<ID=KI270522.1,length=5674>
+##contig=<ID=KI270507.1,length=5353>
+##contig=<ID=KI270590.1,length=4685>
+##contig=<ID=KI270584.1,length=4513>
+##contig=<ID=KI270320.1,length=4416>
+##contig=<ID=KI270382.1,length=4215>
+##contig=<ID=KI270468.1,length=4055>
+##contig=<ID=KI270467.1,length=3920>
+##contig=<ID=KI270362.1,length=3530>
+##contig=<ID=KI270517.1,length=3253>
+##contig=<ID=KI270593.1,length=3041>
+##contig=<ID=KI270528.1,length=2983>
+##contig=<ID=KI270587.1,length=2969>
+##contig=<ID=KI270364.1,length=2855>
+##contig=<ID=KI270371.1,length=2805>
+##contig=<ID=KI270333.1,length=2699>
+##contig=<ID=KI270374.1,length=2656>
+##contig=<ID=KI270411.1,length=2646>
+##contig=<ID=KI270414.1,length=2489>
+##contig=<ID=KI270510.1,length=2415>
+##contig=<ID=KI270390.1,length=2387>
+##contig=<ID=KI270375.1,length=2378>
+##contig=<ID=KI270420.1,length=2321>
+##contig=<ID=KI270509.1,length=2318>
+##contig=<ID=KI270315.1,length=2276>
+##contig=<ID=KI270302.1,length=2274>
+##contig=<ID=KI270518.1,length=2186>
+##contig=<ID=KI270530.1,length=2168>
+##contig=<ID=KI270304.1,length=2165>
+##contig=<ID=KI270418.1,length=2145>
+##contig=<ID=KI270424.1,length=2140>
+##contig=<ID=KI270417.1,length=2043>
+##contig=<ID=KI270508.1,length=1951>
+##contig=<ID=KI270303.1,length=1942>
+##contig=<ID=KI270381.1,length=1930>
+##contig=<ID=KI270529.1,length=1899>
+##contig=<ID=KI270425.1,length=1884>
+##contig=<ID=KI270396.1,length=1880>
+##contig=<ID=KI270363.1,length=1803>
+##contig=<ID=KI270386.1,length=1788>
+##contig=<ID=KI270465.1,length=1774>
+##contig=<ID=KI270383.1,length=1750>
+##contig=<ID=KI270384.1,length=1658>
+##contig=<ID=KI270330.1,length=1652>
+##contig=<ID=KI270372.1,length=1650>
+##contig=<ID=KI270548.1,length=1599>
+##contig=<ID=KI270580.1,length=1553>
+##contig=<ID=KI270387.1,length=1537>
+##contig=<ID=KI270391.1,length=1484>
+##contig=<ID=KI270305.1,length=1472>
+##contig=<ID=KI270373.1,length=1451>
+##contig=<ID=KI270422.1,length=1445>
+##contig=<ID=KI270316.1,length=1444>
+##contig=<ID=KI270340.1,length=1428>
+##contig=<ID=KI270338.1,length=1428>
+##contig=<ID=KI270583.1,length=1400>
+##contig=<ID=KI270334.1,length=1368>
+##contig=<ID=KI270429.1,length=1361>
+##contig=<ID=KI270393.1,length=1308>
+##contig=<ID=KI270516.1,length=1300>
+##contig=<ID=KI270389.1,length=1298>
+##contig=<ID=KI270466.1,length=1233>
+##contig=<ID=KI270388.1,length=1216>
+##contig=<ID=KI270544.1,length=1202>
+##contig=<ID=KI270310.1,length=1201>
+##contig=<ID=KI270412.1,length=1179>
+##contig=<ID=KI270395.1,length=1143>
+##contig=<ID=KI270376.1,length=1136>
+##contig=<ID=KI270337.1,length=1121>
+##contig=<ID=KI270335.1,length=1048>
+##contig=<ID=KI270378.1,length=1048>
+##contig=<ID=KI270379.1,length=1045>
+##contig=<ID=KI270329.1,length=1040>
+##contig=<ID=KI270419.1,length=1029>
+##contig=<ID=KI270336.1,length=1026>
+##contig=<ID=KI270312.1,length=998>
+##contig=<ID=KI270539.1,length=993>
+##contig=<ID=KI270385.1,length=990>
+##contig=<ID=KI270423.1,length=981>
+##contig=<ID=KI270392.1,length=971>
+##contig=<ID=KI270394.1,length=970>
+##INFO=<ID=CSQ,Number=.,Type=String,Description="Consequence annotations from Ensembl VEP. Format: Allele|Consequence|IMPACT|SYMBOL|Gene|Feature_type|Feature|BIOTYPE|EXON|INTRON|HGVSc|HGVSp|cDNA_position|CDS_position|Protein_position|Amino_acids|Codons|Existing_variation|DISTANCE|STRAND|FLAGS|PICK|VARIANT_CLASS|SYMBOL_SOURCE|HGNC_ID|CANONICAL|MANE_SELECT|MANE_PLUS_CLINICAL|TSL|APPRIS|SOURCE|GENE_PHENO|SIFT|PolyPhen|HGVS_OFFSET|AF|AFR_AF|AMR_AF|EAS_AF|EUR_AF|SAS_AF|gnomAD_AF|gnomAD_AFR_AF|gnomAD_AMR_AF|gnomAD_ASJ_AF|gnomAD_EAS_AF|gnomAD_FIN_AF|gnomAD_NFE_AF|gnomAD_OTH_AF|gnomAD_SAS_AF|MAX_AF|MAX_AF_POPS|FREQS|CLIN_SIG|SOMATIC|PHENO|SHIFT_LENGTH|MOTIF_NAME|MOTIF_POS|HIGH_INF_POS|MOTIF_SCORE_CHANGE|TRANSCRIPTION_FACTORS|ClinVar">
+##ARResT/Interrogate
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	REH_L001_R1_001
+1	26763170	.	G	A	158	f0.02;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1774;VD=28;AF=0.0158;BIAS=2:2;REFBIAS=912:827;VARBIAS=17:11;PMEAN=24.6;PSTD=1;QUAL=33;QSTD=1;SBF=0.44797;ODDRATIO=1.40115;MQ=59.6;SN=8.333;HIAF=0.0149;ADJAF=0.0023;SHIFT3=0;MSI=2;MSILEN=1;NM=1.4;HICNT=25;HICOV=1673;LSEQ=GGCCTTATGGCCCTAACATG;RSEQ=CCAATATGCCACCTCAGGTT;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=A|missense_variant|MODERATE|ARID1A|ENSG00000117713|Transcript|ENST00000324856|protein_coding|8/20||ENST00000324856.13:c.2617G>A|ENSP00000320485.7:p.Ala873Thr|3006/8595|2617/6858|873/2285|A/T|Gcc/Acc|rs764016104||1||1|SNV|HGNC|HGNC:11110|YES|NM_006015.6||1|P2||1|tolerated|possibly_damaging||||||||3.979e-06|0|0|0|0|0|8.803e-06|0|0|8.803e-06|gnomAD_NFE|GNOMAD_NFE:A:8.803e-06||||0||||||;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/0:1774:28:1739,28:0.0158:912,827:17,11
+6	44265654	.	C	GGGGGGCCGGCGGGCAGGGGCGCCCCCCCCCCCGGGGAGGCCCCCCCCCCCCCCCCCCCCCGGGG	102	PASS;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=Complex;DP=1128;VD=23;AF=0.0204;BIAS=2:2;REFBIAS=496:614;VARBIAS=2:21;PMEAN=8.6;PSTD=1;QUAL=22.7;QSTD=1;SBF=0.0004;ODDRATIO=8.46953;MQ=59.1;SN=1.556;HIAF=0.016;ADJAF=0.0204;SHIFT3=0;MSI=0;MSILEN=0;NM=0.9;HICNT=14;HICOV=875;LSEQ=CGCCCCCTCCCCGCCCCCGG;RSEQ=GGGCGCTTCCGGAAAGAGGC;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=GGGGGGCCGGCGGGCAGGGGCGCCCCCCCCCCCGGGGAGGCCCCCCCCCCCCCCCCCCCCCGGGG|upstream_gene_variant|MODIFIER|NFKBIE|ENSG00000146232|Transcript|ENST00000619360|protein_coding|||||||||||103|-1||1|indel|HGNC|HGNC:7799|YES|NM_004556.3||1|A2||1|||||||||||||||||||||||||0||||||;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/1:1128:23:1110,23:0.0204:496,614:2,21
+7	2938684	.	C	A	253	PASS;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1378;VD=176;AF=0.1277;BIAS=2:2;REFBIAS=699:502;VARBIAS=110:66;PMEAN=24.9;PSTD=1;QUAL=34;QSTD=1;SBF=0.28778;ODDRATIO=1.19679;MQ=60;SN=11.571;HIAF=0.1215;ADJAF=0.0044;SHIFT3=1;MSI=1;MSILEN=1;NM=1.2;HICNT=162;HICOV=1333;LSEQ=GATCCCCACTCCCACCTTGT;RSEQ=TCGCAGCTCCTCTGCCTGGC;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=A|missense_variant|MODERATE|CARD11|ENSG00000198286|Transcript|ENST00000396946|protein_coding|7/25||ENST00000396946.9:c.1012G>T|ENSP00000380150.4:p.Asp338Tyr|1338/4287|1012/3465|338/1154|D/Y|Gac/Tac|||-1||1|SNV|HGNC|HGNC:16393|YES|NM_032415.7||1|P1||1|deleterious|probably_damaging|||||||||||||||||||||||0||||||;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/1:1378:176:1201,176:0.1277:699,502:110,66
+9	36882052	.	C	CG	277	PASS;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=Insertion;DP=684;VD=249;AF=0.364;BIAS=2:2;REFBIAS=202:196;VARBIAS=133:115;PMEAN=27.4;PSTD=1;QUAL=34.9;QSTD=1;SBF=0.51732;ODDRATIO=1.12197;MQ=60;SN=61;HIAF=0.6354;ADJAF=0;SHIFT3=7;MSI=8;MSILEN=1;NM=0.2;HICNT=244;HICOV=384;LSEQ=TGAGTAGCTGCCCTGTCCAG;RSEQ=GGGGGGGACGTGTGGAGGGT;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=G|frameshift_variant|HIGH|PAX5|ENSG00000196092|Transcript|ENST00000358127|protein_coding|8/10||ENST00000358127.9:c.963dup|ENSP00000350844.4:p.Ala322ArgfsTer19|1200-1201/8704|963-964/1176|321-322/391|-/X|-/C|rs780753361||-1||1|insertion|HGNC|HGNC:8619|YES|NM_016734.3||1|P1||1||||||||||2.058e-05|0|0|0.0001022|0|0|2.736e-05|0.0001693|0|0.0001693|gnomAD_OTH|GNOMAD_NFE:G:NA||||0||||||135003;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/1:684:249:398,249:0.364:202,196:133,115
+9	136496171	.	G	A	274	PASS;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1379;VD=239;AF=0.1733;BIAS=2:2;REFBIAS=477:657;VARBIAS=112:127;PMEAN=22.1;PSTD=1;QUAL=34.7;QSTD=1;SBF=0.19549;ODDRATIO=1.21449;MQ=60;SN=25.556;HIAF=0.1815;ADJAF=0.0036;SHIFT3=1;MSI=1;MSILEN=1;NM=1.2;HICNT=230;HICOV=1267;LSEQ=AGACGTTGGAATGCGGGGAC;RSEQ=AGCTGGACCACTGGTCAGGG;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=A|missense_variant|MODERATE|NOTCH1|ENSG00000148400|Transcript|ENST00000651671|protein_coding|34/34||ENST00000651671.1:c.7568C>T|ENSP00000498587.1:p.Ser2523Leu|7830/9568|7568/7668|2523/2555|S/L|tCg/tTg|rs1554826328&COSV53028198&COSV53075376||-1||1|SNV|HGNC|HGNC:7881|YES|NM_017617.5|||P1||1|deleterious|probably_damaging|||||||||||||||||||GNOMAD_NFE:A:NA|uncertain_significance|0&1&1|1&1&1|0||||||520048;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/1:1379:239:1134,239:0.1733:477,657:112,127
+12	49040542	.	G	A	316	PASS;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1297;VD=665;AF=0.5127;BIAS=2:2;REFBIAS=292:334;VARBIAS=297:368;PMEAN=22;PSTD=1;QUAL=33.7;QSTD=1;SBF=0.50237;ODDRATIO=1.08318;MQ=60;SN=13.457;HIAF=0.5137;ADJAF=0.047;SHIFT3=0;MSI=3;MSILEN=1;NM=1.3;HICNT=619;HICOV=1205;LSEQ=CTGAGGACTGGCAGGCACTC;RSEQ=GGAGAAAGGGTCGGAGGGCA;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=A|stop_gained|HIGH|KMT2D|ENSG00000167548|Transcript|ENST00000301067|protein_coding|32/55||ENST00000301067.12:c.7228C>T|ENSP00000301067.7:p.Arg2410Ter|8447/20635|7228/16614|2410/5537|R/*|Cga/Tga|CM114905&COSV56416426||-1||1|SNV|HGNC|HGNC:7133|YES|NM_003482.4||5|||1|||||||||||||||||||||GNOMAD_NFE:A:NA||0&1|1&1|0||||||813529;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	1/0:1297:665:626,665:0.5127:292,334:297,368
+12	49050097	.	G	A	151	f0.02;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1296;VD=21;AF=0.0162;BIAS=2:2;REFBIAS=608:665;VARBIAS=11:10;PMEAN=20.3;PSTD=1;QUAL=34.5;QSTD=1;SBF=0.82638;ODDRATIO=1.20295;MQ=60;SN=20;HIAF=0.0165;ADJAF=0;SHIFT3=0;MSI=1;MSILEN=1;NM=1.1;HICNT=20;HICOV=1214;LSEQ=CGGGGTAGACCTCCATAGGG;RSEQ=TCACAGGGGCCAGCTCCTCG;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=A|missense_variant|MODERATE|KMT2D|ENSG00000167548|Transcript|ENST00000301067|protein_coding|12/55||ENST00000301067.12:c.3491C>T|ENSP00000301067.7:p.Thr1164Ile|4710/20635|3491/16614|1164/5537|T/I|aCc/aTc|||-1||1|SNV|HGNC|HGNC:7133|YES|NM_003482.4||5|||1|deleterious_low_confidence|possibly_damaging|||||||||||||||||||||||0||||||;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/0:1296:21:1273,21:0.0162:608,665:11,10
+12	49051893	.	G	A	288	PASS;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1029;VD=481;AF=0.4674;BIAS=2:2;REFBIAS=322:216;VARBIAS=288:193;PMEAN=24.9;PSTD=1;QUAL=32.4;QSTD=1;SBF=1;ODDRATIO=1.001;MQ=59.1;SN=6.179;HIAF=0.451;ADJAF=0;SHIFT3=0;MSI=2;MSILEN=2;NM=1.6;HICNT=414;HICOV=918;LSEQ=CAAATGGTGGGAACAGACGA;RSEQ=ATGCCTCCGGTGGTGGAGAC;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=A|missense_variant|MODERATE|KMT2D|ENSG00000167548|Transcript|ENST00000301067|protein_coding|11/55||ENST00000301067.12:c.1790C>T|ENSP00000301067.7:p.Ser597Phe|3009/20635|1790/16614|597/5537|S/F|tCt/tTt|||-1||1|SNV|HGNC|HGNC:7133|YES|NM_003482.4||5|||1|deleterious_low_confidence|benign|||||||||||||||||||||||0||||||;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/1:1029:481:538,481:0.4674:322,216:288,193
+19	16325451	.	TG	C	165	p8;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=Complex;DP=1404;VD=37;AF=0.0264;BIAS=0:2;REFBIAS=0:0;VARBIAS=11:26;PMEAN=5.2;PSTD=1;QUAL=31.7;QSTD=1;SBF=1;ODDRATIO=0;MQ=60;SN=36;HIAF=0.0266;ADJAF=0.0242;SHIFT3=0;MSI=2;MSILEN=3;NM=1.2;HICNT=36;HICOV=1353;LSEQ=ACCCGAGCTGGATGCGCCGC;RSEQ=GGGCCCGCACTGCACGGCCG;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=C|frameshift_variant|HIGH|KLF2|ENSG00000127528|Transcript|ENST00000248071|protein_coding|2/3||ENST00000248071.6:c.311_312delinsC|ENSP00000248071.5:p.Leu104ProfsTer37|409-410/2820|311-312/1068|104/355|L/X|cTG/cC|||1||1|indel|HGNC|HGNC:6347|YES|NM_016270.4||1|P1|||||||||||||||||||||||||||0||||||;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/1:1404:37:0,37:0.0264:0,0:11,26
+20	36905422	.	C	T	331	PASS;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1420;VD=714;AF=0.5028;BIAS=2:2;REFBIAS=384:321;VARBIAS=370:344;PMEAN=24.1;PSTD=1;QUAL=35;QSTD=1;SBF=0.33831;ODDRATIO=1.11212;MQ=60;SN=41;HIAF=0.508;ADJAF=0.0275;SHIFT3=0;MSI=2;MSILEN=1;NM=1.1;HICNT=697;HICOV=1372;LSEQ=CCACATACTTGAATAGATTA;RSEQ=GGTATTCAATTTGTTTTAAA;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=T|missense_variant|MODERATE|SAMHD1|ENSG00000101347|Transcript|ENST00000646673|protein_coding|12/16||ENST00000646673.2:c.1352G>A|ENSP00000493536.2:p.Arg451His|1417/4649|1352/1881|451/626|R/H|cGt/cAt|rs928144229&COSV53429981||-1||1|SNV|HGNC|HGNC:15925|YES|NM_015474.4|||P1||1|deleterious|possibly_damaging|||||||||||||||||||GNOMAD_NFE:T:NA|uncertain_significance|0&1|1&1|0||||||809248;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	1/0:1420:714:705,714:0.5028:384,321:370,344
+17	7673803	.	G	A	147	f0.02;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1589;VD=26;AF=0.0164;BIAS=2:2;REFBIAS=781:776;VARBIAS=15:11;PMEAN=16.8;PSTD=1;QUAL=31.4;QSTD=1;SBF=0.55406;ODDRATIO=1.35465;MQ=60;SN=4.2;HIAF=0.0139;ADJAF=0.0006;SHIFT3=0;MSI=1;MSILEN=1;NM=1.2;HICNT=21;HICOV=1509;LSEQ=CCCAGGACAGGCACAAACAC;RSEQ=CACCTCAAAGCTGTTCCGTC;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=A|missense_variant|MODERATE|TP53|ENSG00000141510|Transcript|ENST00000269305|protein_coding|8/11||ENST00000269305.9:c.817C>T|ENSP00000269305.4:p.Arg273Cys|959/2512|817/1182|273/393|R/C|Cgt/Tgt|rs121913343&CM010471&CM010473&CM951233&COSV52662066&COSV52670856&COSV52707054&COSV53164203||-1||1|SNV|HGNC|HGNC:11998|YES|NM_000546.6||1|P1||1|deleterious|probably_damaging||||||||1.196e-05|0|0|0|5.443e-05|4.631e-05|8.818e-06|0|0|5.443e-05|gnomAD_EAS|GNOMAD_NFE:A:8.818e-06|uncertain_significance&pathogenic/likely_pathogenic&likely_pathogenic&not_provided&pathogenic|0&0&0&0&1&1&1&1|1&1&1&1&1&1&1&1|0||||||141756&43594&634682&376656;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/0:1589:26:1557,26:0.0164:781,776:15,11
+17	7675071	.	G	A	269	PASS;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1573;VD=345;AF=0.2193;BIAS=2:2;REFBIAS=576:649;VARBIAS=150:195;PMEAN=21.3;PSTD=1;QUAL=32;QSTD=1;SBF=0.24628;ODDRATIO=1.15367;MQ=60;SN=6.5;HIAF=0.2124;ADJAF=0.0172;SHIFT3=0;MSI=2;MSILEN=2;NM=1.1;HICNT=299;HICOV=1408;LSEQ=ACCATCGCTATCTGAGCAGC;RSEQ=CTCATGGTGGGGGCAGCGCC;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=A|missense_variant|MODERATE|TP53|ENSG00000141510|Transcript|ENST00000269305|protein_coding|5/11||ENST00000269305.9:c.541C>T|ENSP00000269305.4:p.Arg181Cys|683/2512|541/1182|181/393|R/C|Cgc/Tgc|rs587782596&CM920672&COSV52689134&COSV53283559&COSV53738947||-1||1|SNV|HGNC|HGNC:11998|YES|NM_000546.6||1|P1||1|tolerated|benign|||||||||||||||||||GNOMAD_NFE:A:NA|uncertain_significance&conflicting_interpretations_of_pathogenicity&pathogenic|0&0&1&1&1|1&1&1&1&1|0||||||961330&528272&840834&142624&230764;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/1:1573:345:1225,345:0.2193:576,649:150,195
+22	21805919	.	A	C	272	PASS;ECNDC.v2.PON=curated	SAMPLE=REH_L001_R1_001;TYPE=SNV;DP=1608;VD=226;AF=0.1405;BIAS=2:2;REFBIAS=796:585;VARBIAS=118:108;PMEAN=21.6;PSTD=1;QUAL=34.8;QSTD=1;SBF=0.12884;ODDRATIO=1.24519;MQ=60;SN=27.25;HIAF=0.1406;ADJAF=0.0118;SHIFT3=0;MSI=1;MSILEN=1;NM=1.1;HICNT=218;HICOV=1551;LSEQ=CGGTGCAGAACGTTAGCTGA;RSEQ=TGGATATATTTTAACCCTCT;DUPRATE=0;SPLITREAD=0;SPANPAIR=0;CSQ=C|missense_variant|MODERATE|MAPK1|ENSG00000100030|Transcript|ENST00000215832|protein_coding|3/9||ENST00000215832.11:c.423T>G|ENSP00000215832.7:p.His141Gln|628/5881|423/1083|141/360|H/Q|caT/caG|||-1||1|SNV|HGNC|HGNC:6871|YES|NM_002745.5||1|P1||1|deleterious|probably_damaging|||||||||||||||||||||||0||||||;ECNDC.v2.PON=curated;	GT:DP:VD:AD:AF:RD:ALD	0/1:1608:226:1381,226:0.1405:796,585:118,108

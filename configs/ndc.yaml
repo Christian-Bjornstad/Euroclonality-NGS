@@ -1,0 +1,19 @@
+report:
+  lab_name: "EuroClonality-NDC"
+  assay_name: "EuroClonality-NDC integrated NGS panel"
+  disclaimer: "For clinical review only. BaseSpace/EuroClonality-NDC output must be interpreted with morphology, flow cytometry, clinical context, and local validation."
+
+thresholds:
+  minimum_rearrangement_fragments: 6
+  minimum_sv_fragments: 6
+  minimum_variant_vaf_percent: 4
+  maximum_population_af: 0.01
+  top_rearrangements: 12
+  top_variants: 12
+  top_structural_variants: 10
+
+files:
+  cnv_patterns:
+    - "{sample}.CNV.HMW.IG.pdf"
+    - "{sample}.CNV.HMW.TR.pdf"
+    - "{sample}.CNV.HMW.onco.pdf"

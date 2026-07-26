@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ context.patient_id }} {{ context.sample_id }} NGS report</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #52616b;
+      --line: #d9e2ec;
+      --panel: #f7f9fb;
+      --accent: #0f766e;
+      --warning: #9a3412;
+    }
+    body {
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+      margin: 0;
+      background: white;
+    }
+    main {
+      margin: 0 auto;
+      max-width: 1120px;
+      padding: 32px;
+    }
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 8px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 28px 0 12px;
+    }
+    .meta, .summary-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+    .field, .callout {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+    }
+    .label {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .value {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .callout strong {
+      color: var(--accent);
+      display: block;
+      font-size: 18px;
+      margin-top: 4px;
+    }
+    .qc-warning {
+      border-color: #fed7aa;
+      color: var(--warning);
+      background: #fff7ed;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 36px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    @media print {
+      main { max-width: none; padding: 18mm; }
+      .js-plotly-plot { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>{{ context.assay_name }}</h1>
+      <div>{{ context.lab_name }}</div>
+    </header>
+
+    <section class="meta" aria-label="Sample details">
+      <div class="field"><span class="label">Patient</span><span class="value">{{ context.patient_id }}</span></div>
+      <div class="field"><span class="label">Sample</span><span class="value">{{ context.sample_id }}</span></div>
+      <div class="field"><span class="label">Run</span><span class="value">{{ context.run_id or "Not supplied" }}</span></div>
+      <div class="field"><span class="label">Total reads</span><span class="value">{{ "{:,}".format(context.total_reads) if context.total_reads else "Not supplied" }}</span></div>
+    </section>
+
+    <section class="summary-grid">
+      <div class="callout">
+        <span class="label">Summary</span>
+        <strong>{{ context.summary_call }}</strong>
+      </div>
+      <div class="callout">
+        <span class="label">Dominant clone threshold</span>
+        <strong>{{ format_percent(context.dominant_clone_frequency) }}</strong>
+      </div>
+    </section>
+
+    {% if context.qc_flags %}
+    <section>
+      <h2>QC flags</h2>
+      {% for flag in context.qc_flags %}
+      <div class="callout qc-warning">{{ flag }}</div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <section>
+      <h2>Figures</h2>
+      {{ abundance_plot | safe }}
+      {{ locus_plot | safe }}
+    </section>
+
+    <section>
+      <h2>Top reported sequences</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Locus</th>
+            <th>V</th>
+            <th>J</th>
+            <th>CDR3</th>
+            <th>Reads</th>
+            <th>Frequency</th>
+            <th>Productive</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for _, row in context.top_clones.iterrows() %}
+          <tr>
+            <td>{{ row.locus }}</td>
+            <td>{{ row.v_gene }}</td>
+            <td>{{ row.j_gene }}</td>
+            <td>{{ row.cdr3 }}</td>
+            <td>{{ "{:,}".format(row.reads) }}</td>
+            <td>{{ format_percent(row.frequency) }}</td>
+            <td>{{ row.productive }}</td>
+            <td>{{ row.interpretation }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <footer>{{ context.disclaimer }}</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ sample.sample }} EuroClonality-NDC report</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #5d6973;
+      --line: #d7dee4;
+      --soft: #f5f7f8;
+      --accent: #0f766e;
+      --warn: #a16207;
+    }
+    body { color: var(--ink); font-family: Arial, Helvetica, sans-serif; margin: 0; line-height: 1.42; }
+    main { max-width: 1180px; margin: 0 auto; padding: 30px; }
+    header { border-bottom: 3px solid var(--accent); margin-bottom: 22px; padding-bottom: 14px; }
+    h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: 0; }
+    h2 { font-size: 19px; margin: 28px 0 10px; }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .field { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+    .label { color: var(--muted); display: block; font-size: 12px; text-transform: uppercase; }
+    .value { font-size: 16px; font-weight: 700; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 7px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .note { color: var(--warn); font-weight: 700; }
+    .empty { color: var(--muted); font-style: italic; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; margin-top: 32px; padding-top: 14px; }
+    @media print {
+      main { max-width: none; padding: 18mm; }
+      .js-plotly-plot { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{ report.assay_name or "EuroClonality-NDC integrated NGS panel" }}</h1>
+    <div>{{ report.lab_name or "EuroClonality-NDC" }}</div>
+  </header>
+
+  <section class="grid">
+    <div class="field"><span class="label">Sample</span><span class="value">{{ sample.sample }}</span></div>
+    <div class="field"><span class="label">Input reads</span><span class="value">{{ "{:,}".format(sample.metrics.get("a  pairs", 0) | int) if sample.metrics.get("a  pairs") else "Not supplied" }}</span></div>
+    <div class="field"><span class="label">Mapped</span><span class="value">{{ sample.metrics.get("e  reads mapped pct", "Not supplied") }}{% if sample.metrics.get("e  reads mapped pct") %}%{% endif %}</span></div>
+    <div class="field"><span class="label">On/near target</span><span class="value">{{ sample.metrics.get("o  bases on or near target pct", "Not supplied") }}{% if sample.metrics.get("o  bases on or near target pct") %}%{% endif %}</span></div>
+    <div class="field"><span class="label">Usable rearrangement fragments</span><span class="value">{{ sample.metrics.get("u  usable", "Not supplied") }}</span></div>
+  </section>
+
+  <section>
+    <h2>Evidence Snapshot</h2>
+    <div class="grid">
+      <div class="field"><span class="label">Rearrangements</span><span class="value">{{ sample.rearrangements[sample.rearrangements.meets_fragment_threshold].shape[0] }} meet fragment threshold</span></div>
+      <div class="field"><span class="label">Structural variants</span><span class="value">{{ sample.structural_variants[sample.structural_variants.meets_fragment_threshold].shape[0] }} meet fragment threshold</span></div>
+      <div class="field"><span class="label">Sequence variants</span><span class="value">{{ sample.variants[sample.variants.clinical_priority > 0].shape[0] }} curated/review variants</span></div>
+    </div>
+    <p class="empty">This report summarizes evidence in the EuroClonality-NDC output. It does not assign clonal, malignant, or diagnostic status unless that wording is present in validated source data or local sign-out text.</p>
+  </section>
+
+  <section>
+    <h2>IG/TR Rearrangements</h2>
+    {{ rearrangement_plot | safe }}
+    <table>
+      <thead><tr><th>Evidence note</th><th>Locus</th><th>Class</th><th>Genes</th><th>Fragments</th><th>Ratio</th><th>Of genes</th><th>Function</th><th>Junction</th></tr></thead>
+      <tbody>
+      {% for _, row in top_rearrangements.iterrows() %}
+        <tr>
+          <td class="note">{{ row.evidence_note }}</td>
+          <td>{{ row.locus }}</td>
+          <td>{{ row.class2 }}</td>
+          <td>{{ row.gene }} / {{ row["gene partner"] }}</td>
+          <td>{{ row.numerator | int }} / {{ row.denominator | int }}</td>
+          <td>{{ fmt_pct(row["% or ratio"]) }}</td>
+          <td>{{ fmt_pct(row["of genes"]) }}</td>
+          <td>{{ row.functional_status }}</td>
+          <td>{{ row.junction }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Structural Variants</h2>
+    {% if top_structural_variants.empty %}
+      <p class="empty">No structural variants reported in the gathered file.</p>
+    {% else %}
+    <table>
+      <thead><tr><th>Evidence note</th><th>Event</th><th>Genes</th><th>Fragments</th><th>Ratio</th><th>Breakpoint</th></tr></thead>
+      <tbody>
+      {% for _, row in top_structural_variants.iterrows() %}
+        <tr>
+          <td class="note">{{ row.evidence_note }}</td>
+          <td>{{ row.event3 }}</td>
+          <td>{{ row.event1 }}</td>
+          <td>{{ row.numerator | int }} / {{ row.denominator | int }}</td>
+          <td>{{ fmt_pct(row["% or ratio"]) }}</td>
+          <td>{{ row.junction }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Sequence Variants</h2>
+    {{ variant_plot | safe }}
+    {% if top_variants.empty %}
+      <p class="empty">No curated/review sequence variants met the current display filters.</p>
+    {% else %}
+    <table>
+      <thead><tr><th>Evidence note</th><th>Gene</th><th>Variant</th><th>VAF</th><th>Depth</th><th>Impact</th><th>ClinVar</th><th>Consequence</th></tr></thead>
+      <tbody>
+      {% for _, row in top_variants.iterrows() %}
+        <tr>
+          <td class="note">{{ row.evidence_note }}</td>
+          <td>{{ row.gene }}</td>
+          <td>{{ row.HGVSp or row.HGVSc or row.event2 }}</td>
+          <td>{{ fmt_pct(row["% or ratio"]) }}</td>
+          <td>{{ row.numerator | int }} / {{ row.denominator | int }}</td>
+          <td>{{ row.IMPACT }}</td>
+          <td>{{ row.CLIN_SIG }}</td>
+          <td>{{ row.Consequence }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>CNV Plots</h2>
+    {% if sample.cnv_files %}
+      <ul>
+      {% for file in sample.cnv_files %}
+        <li><a href="{{ file.as_uri() }}">{{ file.name }}</a></li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No matching CNV PDF plots found next to the gathered file.</p>
+    {% endif %}
+  </section>
+
+  <footer>{{ report.disclaimer }}</footer>
+</main>
+</body>
+</html>
